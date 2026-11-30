@@ -102,6 +102,7 @@ app/
                                  move, Mancala extra turns)
   lib/agentMemory.ts             Persistent stats, rivalries and match history
   api/game/route.ts              Server route: Claude calls, offline logic, request guards
+tests/                           Automated tests (see "Tests" below)
 ```
 
 ## Scripts
@@ -113,3 +114,16 @@ app/
 | `npm run start` | Serve the production build |
 | `npm run lint` | Lint with ESLint |
 | `npm run typecheck` | Type-check with TypeScript |
+| `npm test` | Run the automated tests |
+
+## Tests
+
+`npm test` runs 231 tests with Node's built-in test runner. Nothing extra needs to be installed, and no API key or internet connection is needed.
+
+- **Game rules** (`tests/games/`): every winning line in Tic-Tac-Toe, every Rock-Paper-Scissors pairing, Mancala sowing, captures, extra turns and the end-of-game sweep, Blackjack hand values (including aces), War rounds, and each game's best-of rules and round cap.
+- **The fallback move**: 100 games of each type played using only the guaranteed-legal fallback, to prove it never gets rejected.
+- **The API route** (`tests/api.test.ts`): rejected requests (unknown agent or game, oversized prompts), offline agents always picking open squares and non-empty pits, and the Claude path with the network call replaced by a fake: reply parsing, falling back to offline on errors, the API key never reaching the browser, and the 60-requests-per-minute limit.
+- **Full matches** (`tests/matches.test.ts`): every pair of agents plays every game to the end through the real API route, the same way the arena's game loop does, plus human-vs-bot matches.
+- **Memory and tournaments**: win/loss records, streaks, nemesis tracking, the 500-match history cap, and the round-robin schedule.
+
+To make sure the tests catch real mistakes, the game rules were broken on purpose in a scratch copy (a missing diagonal, aces always counting 11, no Mancala extra turns, and others), and each change made tests fail.
