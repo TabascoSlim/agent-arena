@@ -1,5 +1,5 @@
 // Rivalry memory: match results, win streaks, and the 500-match history kept in the browser.
-import { afterEach, describe, test } from "node:test";
+import { afterEach, describe, mock, test } from "node:test";
 import assert from "node:assert/strict";
 import {
   getRecentMatches, getWinRate, importMemory, loadMemory, recordMatch, saveMemory,
@@ -120,6 +120,7 @@ describe("Agent memory", () => {
   test("corrupted saved data falls back to an empty memory instead of crashing", () => {
     const store = fakeBrowser();
     store.set("agent-arena-memory", "{not json");
+    mock.method(console, "error", () => {}); // the app logs the bad data; that's expected here
     const loaded = loadMemory();
     assert.equal(loaded.totalMatches, 0);
   });

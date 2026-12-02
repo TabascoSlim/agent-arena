@@ -171,6 +171,7 @@ describe("Claude API path", () => {
     fakeClaude("MOVE: Pit 3\nCOMMENTARY: ok");
     assert.equal((await ask("", "mancala")).data.move, "3");
     mock.restoreAll();
+    silenceConsole();
     fakeClaude("MOVE: [5]\nCOMMENTARY: ok");
     assert.equal((await ask("", "ttt")).data.move, "5");
   });

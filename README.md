@@ -118,12 +118,14 @@ tests/                           Automated tests (see "Tests" below)
 
 ## Tests
 
-`npm test` runs 231 tests with Node's built-in test runner. Nothing extra needs to be installed, and no API key or internet connection is needed.
+`npm test` runs 264 tests with Node's built-in test runner. Nothing extra needs to be installed, and no API key or internet connection is needed.
 
 - **Game rules** (`tests/games/`): every winning line in Tic-Tac-Toe, every Rock-Paper-Scissors pairing, Mancala sowing, captures, extra turns and the end-of-game sweep, Blackjack hand values (including aces), War rounds, and each game's best-of rules and round cap.
 - **The fallback move**: 100 games of each type played using only the guaranteed-legal fallback, to prove it never gets rejected.
 - **The API route** (`tests/api.test.ts`): rejected requests (unknown agent or game, oversized prompts), offline agents always picking open squares and non-empty pits, and the Claude path with the network call replaced by a fake: reply parsing, falling back to offline on errors, the API key never reaching the browser, and the 60-requests-per-minute limit.
 - **Full matches** (`tests/matches.test.ts`): every pair of agents plays every game to the end through the real API route, the same way the arena's game loop does, plus human-vs-bot matches.
 - **Memory and tournaments**: win/loss records, streaks, nemesis tracking, the 500-match history cap, and the round-robin schedule.
+- **Game state** (`tests/state.test.ts`): every setup, match and tournament action the arena handles, including tournament scoring (3 points for a win, 1 for a tie), stopping a tournament partway, and resetting a game without losing your settings.
+- **Agent prompts** (`tests/prompts.test.ts`): each agent's personality, and how its real history (first matches, win-loss record, rivals, streaks, best game) is added to what it's told before it plays.
 
-To make sure the tests catch real mistakes, the game rules were broken on purpose in a scratch copy (a missing diagonal, aces always counting 11, no Mancala extra turns, and others), and each change made tests fail.
+To make sure the tests catch real mistakes, the game rules were broken on purpose in a scratch copy (a missing diagonal, aces always counting 11, no Mancala extra turns, a tournament win worth the wrong points, and others), and each change made tests fail.
